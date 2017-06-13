@@ -2,14 +2,14 @@ Welcome to the Runup wiki!
 
 ## Getting started
 
-* Read the [README](README.md).
+* Read the [README](https://github.com/everbuild/runup/blob/master/README.md).
 * Learn more about the concepts:
-  * [Run modes](Mode.md)
-  * [Assets](Assets.md)
-  * [Flows](Flows.md)
+  * [[Run modes|Mode]]
+  * [[Assets|Assets]]
+  * [[Flows|Flows]]
 
 ## In depth
 
-* [Config](Config.md)
-* [CLI](CLI.md)
-* [API](API.md)
+* [[Config|Config]]
+* [[CLI|CLI]]
+* [[API|API]]
