@@ -41,7 +41,16 @@ module.exports = {
             check: 'js/check', // -> flows/js/check.js
             update: 'js/update'  // -> flows/js/update.js
         }
-    ]
+    ],
+     server: { // web server options
+         port: 3000 // = default
+     },
+     prd: { // prd build options
+         hash: { // asset hashing options, set to falsy to disable hashing altogether
+             algo: 'sha1', // = default
+             size: 6 // = default
+         }
+     }
 }
 ```
  
