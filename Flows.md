@@ -156,21 +156,3 @@ For example, put requires at the top of the flow file, never inside the flow fun
 Even though requires are cached, there'd still be a performance hit the first time the flow is run.
  
 Don't write intermediary data to disk.
-
-
-# About plugins
-
-Many other build tools use a plugin mechanism to integrate with other tools.
-In Runup, we use flows to integrate directly.
-
-Sharing integration recipes or code examples is encouraged as an alternative to plugins.
-
-Why avoid plugins?
- 
-* They usually don’t add much on top of the original tool’s API (except more glue code to make it work with a particular framework = overhead).
-* It's usually straightforward to integrate directly.
-* It's better to retain full control of an API and be more aware of what's going on under the hood.
-* Less packages = less confusion = less dependencies = less liabilities! 
-
-That's not to say there will never be any plugins.
-Perhaps they might still be useful for more complex cases.

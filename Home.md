@@ -5,11 +5,12 @@ Welcome to the Runup wiki!
 * Read the [README](https://github.com/everbuild/runup/blob/master/README.md).
 * Learn more about the concepts:
   * [[Run modes|Mode]]
-  * [[Assets|Assets]]
-  * [[Flows|Flows]]
+  * [[Assets]]
+  * [[Flows]]
+  * [[Model]] (config)
+  * [[Why no plugins?|Plugins]]
 
 ## In depth
 
-* [[Config|Config]]
-* [[CLI|CLI]]
-* [[API|API]]
+* [[CLI]]
+* [[API]]
