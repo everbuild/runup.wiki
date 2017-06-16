@@ -121,11 +121,11 @@ For example, the default update flow for JS assets looks somewhat like:
 
 ```ecmascript 6
 module.exports = (change, engine) => {
-    console.log(`source file: ${change.path} - change type: ${change.type} - asset to refresh: ${change.entry}`)
-    const el = document.querySelectorAll(`script[src^="${change.entry}"]`)[0]
+    console.log(`source file: ${change.source} - change type: ${change.type} - asset to refresh: ${change.asset}`)
+    const el = document.querySelectorAll(`script[src^="${change.asset}"]`)[0]
     if(el) {
         const newEl = document.createElement('script')
-        newEl.src = change.entry + '?' + new Date().valueOf()
+        newEl.src = change.asset + '?' + new Date().valueOf()
         el.parentNode.replaceChild(newEl, el)
     } else {
         // no script element found, fallback to page reload
@@ -138,8 +138,8 @@ Obviously, the goal is to adapt the page as efficiently as possible, with a full
 
 The `change` object describes the change that occurred:
 
-* `entry`: path of affected aset
-* `path`: path of changed source file
+* `asset`: path of affected aset
+* `source`: path of changed source file
 * `type`: type of change: `add, addDir, change, unlink, unlinkDir` (= events produced by [Chokidar](https://github.com/paulmillr/chokidar#methods--events))
 
 The `engine` object is a client stub exposing a similar API as the engine used in other flows, but dispatching all method calls via WebSocket to the real engine running in the Runup process. 
