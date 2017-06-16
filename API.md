@@ -21,12 +21,12 @@ Update flows use a [special variant](#engine-stub).
 Common:
  
 * `list()`: returns a promise of an array of all source files in your project, relative to `model.in`.
-* `search(patterns, files)`: returns promise of a subset of `files` that matches `patterns` ([glob pattern][glob] or array of patterns).
+* `search(patterns, [files])`: returns promise of a subset of `files` that matches `patterns` ([glob pattern][glob] or array of patterns).
     If `files` is omitted `list()` is used. 
 * `match(file, patterns)`: returns true if `file` matches `patterns` ([glob pattern][glob] or array of patterns), false otherwise.
 * `resolveIn(path)`: concatenates `model.in` with the given path and normalizes it according to the platform.
 * `resolveOut(path)`: concatenates `model.out` with the given path and normalizes it according to the platform.
-* `process(path, flowName)`:  process an asset with the given flow (this is not the name of a flow file but rather dev, prd, check...).
+* `process(path, [scenario])`:  process an asset for the given scenario (dev, prd or check; defaults to dev in dev mode, prd in prd mode).
 
 Dev only:
 
@@ -49,14 +49,14 @@ Other than that, results are the same as before.
 Available methods:
 
 * `list()`
-* `search(patterns, files)`
+* `search(patterns, [files])`
 * `match(file, patterns)`
 * `resolveIn(path)`
 * `resolveOut(path)`
-* `process(path, flowName, includeContent)`
-* `get(path, includeContent)`
-* `getCached(path, includeContent)`
-* `getAllCached(includeContent)`
+* `process(path, [scenario], [includeContent])`
+* `get(path, [includeContent])`
+* `getCached(path, [includeContent])`
+* `getAllCached([includeContent])`
 
 Note that methods that yield assets have an additional includeContent argument.
 By default, Runup filters out the `data` property from returned assets to avoid sending unnecessary data over the network (although it's usually only local).
