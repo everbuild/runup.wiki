@@ -4,7 +4,12 @@ Typically, you would specify a single model for you project that is merged with 
 but it's also possible to merge multiple additional models.
  
 To define your model, put a `project.js` file in the base dir of your project (next to your `package.json`).
-The file should export a model object containing the settings you want to override:
+The file should export a model object containing the settings you want to override.
+Since the model is defined in a plain JS file, you could use logic to calculate certain settings, just make sure to export the appropriate model object.
+Factory functions, promises,... are currently not supported.
+
+
+## Model
  
 ```ecmascript 6
 // file: project.js
@@ -28,14 +33,10 @@ module.exports = {
     // Path to dir containing your flow files (relative to base or absolute).
     flows: 'flows', // = default
  
-    // Array of asset categories.
-    // Each contains a filter and the flows that should be applied to assets matching the filter.
-    // When processing an asset, the list of categories is traversed to find the first matching flow.
-    // This means that not all flows need to be defined in each category, if not found Runup will fall back to the next matching category.
-    // When merging models, new categories are prepended to the list, so they take precedence over previously defined ones.
+    // Array of asset categories, see below
     assets: [
         {
-            filter: '**/*.js', // Only files matching this filter will be included in this category. Default: **/* (all assets).
+            filter: '**/*.js', // See below - default: **/* (all assets)
             dev: 'js/dev', // -> flows/js/dev.js
             prd: 'js/prd', // -> flows/js/prd.js
             check: 'js/check', // -> flows/js/check.js
@@ -53,6 +54,22 @@ module.exports = {
      }
 }
 ```
+
+
+## More about asset categories
+
+Each asset category contains a filter and the flows that should be applied to assets matching that filter.
+When processing an asset, the list of categories is traversed to find the first matching flow.
+This means that not all flows need to be defined in each category, if not found Runup will fall back to the next matching category.
+
+When merging models, new categories are prepended to the list, so they take precedence over previously defined ones.
+
+Filters can be a string or an array of strings.
+Each string can be an asset path with [glob patterns][glob], relative to `model.in`.
+Asset categories without a filter apply to all assets.
+
+Note that since check flows operate on source files in stead of assets, all filters are assumed to refer to source files in these cases.
+It is therefore sometimes useful to create a separate asset category for check flows so that the filter can more correctly represent source files.
  
-Since this is a JS file, you could use logic to calculate certain settings, just make sure to export the appropriate model object.
-Factory functions, promises,... are currently not supported.
+
+[glob]: https://github.com/micromatch/micromatch#matching-features
