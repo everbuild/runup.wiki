@@ -68,13 +68,12 @@ If you need data, set the argument to true.
 The Asset object exposes asset (meta-) data and related functionality:
 
 * `path`: relative path of the asset.
-    E.g. if "http://localhost:3000/styles/main.css" is rthe request URI, path will be "styles/main.css".
+    E.g. if "http://localhost:3000/styles/main.css" is the request URI, path will be "styles/main.css".
 * `in`: path resolved against model.in = "<model.in>/<asset.path>".
     This usually corresponds to the path of your source file.
 * `out`: path resolved against model.out = "<model.out>/<asset.path>"
 * `type`: [mime type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types).
-* `data`: anything accepted as body by [Express 4's `response.send()`](http://expressjs.com/en/4x/api.html#res.send):
-    Buffer, string, object, or array.
+* `data`: generated content - string or [Buffer](https://nodejs.org/api/buffer.html).
 * `addDependency(...files)`: add asset dependencies; `files` should be paths to source files, absolute or relative to `model.in`.
 * `addWarning(...warnings)`: register any encountered warnings.
 * `addError(...errors)`: register errors. Errors can be any value, but standard [Error objects](https://nodejs.org/api/errors.html#errors_class_error) are usually more useful.
