@@ -14,7 +14,7 @@ You can define a flow for each of the following **scenarios**:
 * **update**: runs in your browser when an asset is modified and determines how to respond to that.
 
 You can define each scenario separately for different asset categories (e.g. JS files, CSS files,...).
-See [Config](Config.md).
+See [[Model]] for how to do that.
 
 More or less useful defaults are provided for all flows, so you only need to worry about those you care about.
 
@@ -85,29 +85,16 @@ That's why it's often useful to simply require the dev flow from a prd flow and 
 ## check flows
 
 Check flows are used to verify the correctness of source files (lint, test,...) and don't produce any data.
-It's important to note the subtle but important nuance that check flows operate on source files rather than on assets.
-
-```ecmascript 6
-module.exports = (patterns, engine) => {
-    // optionally return a promise, just like dev/prd flows
-    return engine.search(patterns).then(files => files.forEach(file => {
-        // ...
-    }))
-}
-```
-
-`patterns` is an array of strings representing source file glob patterns.
-We pass in patterns rather than individual source files because some tools accept glob patterns,
-so you could pass the patterns to them directly in those cases.
-If you need individual files anyhow, you can use the Engine.search API as shown in the example above. 
+It's important to note the subtle but important nuance that check flows operate on source files rather than on assets,
+even though they get passed in the same asset object with the same API as dev/prd flows.
+The signature of a check flow is also the same as dev/prd.
+The only difference is that the `path` property of the asset object represents a source file in stead of an asset,
+and you're obviously not expected to set a `data` or `type` property (they're just ignored).
 
 In dev, check flows are only run whenever a source file is modified.
-The patterns array will then contain a single entry with the path to the modified source file (without any actual glob patterns).
 
-In prd, a single check flows is run _before_ continuing with the rest of the build.
-In this case, the patterns array will be the concatenation of all filters of all asset categories containing a check flow (see Config).
-
-The `engine` argument, the return value or promise, error handling, are all the same as with dev/prd flows.
+In prd, a check flow is run for all source files in the project _before_ continuing with the rest of the build.
+If any flow fails, the build is aborted.
 
 
 ## update flows

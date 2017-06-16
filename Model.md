@@ -61,6 +61,8 @@ module.exports = {
 Each asset category contains a filter and the flows that should be applied to assets matching that filter.
 When processing an asset, the list of categories is traversed to find the first matching flow.
 This means that not all flows need to be defined in each category, if not found Runup will fall back to the next matching category.
+The standard model contains basic flows for all scenarios (dev, prd, update and check), so a flow will always be found.
+The standard check flow however does exactly nothing.
 
 When merging models, new categories are prepended to the list, so they take precedence over previously defined ones.
 
