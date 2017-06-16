@@ -1,11 +1,13 @@
+[[Home]]
+
 **Concepts**
 
 * [[Run modes|Mode]]
-* [[Assets|Assets]]
-* [[Flows|Flows]]
+* [[Assets]]
+* [[Flows]]
 
 **Docs**
 
-* [[Config|Config]]
-* [[CLI|CLI]]
-* [[API|API]]
+* [[Config]]
+* [[CLI]]
+* [[API]]
