@@ -1,5 +1,3 @@
-# Why no plugins?
-
 Many other build tools use a plugin mechanism to integrate with other tools.
 In Runup, we use [[flows]] to integrate directly.
 
