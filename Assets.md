@@ -5,7 +5,7 @@ They only become actual output files in prd mode.
 In dev mode, they exist only in memory.
 
 
-# Dependencies
+## Dependencies
 
 Runup tracks dependencies from assets to source files.
 It uses this information to figure out which assets to refresh in the browser when source files are modified.
@@ -36,7 +36,7 @@ The worst thing that could happen is an unnecessary asset refresh, which is unli
 Adding too little files however is slightly worse, as this might cause changes to not trigger the proper refresh.
 
 
-# Soft dependencies
+## Soft dependencies
 
 Let's say you have an `index.html` page that includes a `main.js` script and links a `main.css` stylesheet.
 
@@ -45,7 +45,7 @@ Why? Because these dependencies only exists in the browser and the linked assets
 Let's call them _soft_ dependencies to distinguish them from _real_ dependencies.
  
 
-# On demand processing
+## On demand processing
 
 In dev mode, Runup processes whatever assets are requested by the browser, on the fly.
  
@@ -59,7 +59,7 @@ This is great because we don't waste time processing assets that are currently n
 Once generated, assets are cached, so they don't need to be regenerated until one if their dependencies are modified.
 
 
-# Entry assets
+## Entry assets
  
 When you build your project however, things are different: there's no browser to tell Runup what files are needed.
 That's where the concept of entry assets comes in: they tell Runup what assets to start with.

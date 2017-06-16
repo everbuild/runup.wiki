@@ -19,7 +19,7 @@ See [Config](Config.md).
 More or less useful defaults are provided for all flows, so you only need to worry about those you care about.
 
 
-# Flow files
+## Flow files
  
 Flows are defined in standard Node.js files that export a single flow function.
 The signature of that function is slightly different for the different flow scenarios, see below.
@@ -45,7 +45,7 @@ For example:
 ```
 
 
-# dev & prd flows
+## dev & prd flows
 
 These types of flows both produce data for a given asset and have the same signature:
 
@@ -82,7 +82,7 @@ Often they start with exactly the same tasks as dev, then do further tasks that 
 That's why it's often useful to simply require the dev flow from a prd flow and execute it before doing additional tasks.
 
 
-# check flows
+## check flows
 
 Check flows are used to verify the correctness of source files (lint, test,...) and don't produce any data.
 It's important to note the subtle but important nuance that check flows operate on source files rather than on assets.
@@ -110,7 +110,7 @@ In this case, the patterns array will be the concatenation of all filters of all
 The `engine` argument, the return value or promise, error handling, are all the same as with dev/prd flows.
 
 
-# update flows
+## update flows
 
 Update flows are a bit magical, as they run in your browser!
 This is accomplished by compiling them into the client script that gets injected into your HTML files in dev mode.
@@ -145,7 +145,7 @@ The `change` object describes the change that occurred:
 The `engine` object is a client stub exposing a similar API as the engine used in other flows, but dispatching all method calls via WebSocket to the real engine running in the Runup process. 
 
 
-# Guidelines
+## Guidelines
 
 Keep flows as efficient as possible, except maybe for prd where that is less a priority.
  

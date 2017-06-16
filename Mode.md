@@ -12,7 +12,7 @@ The focus there is on producing optimized and quality assets rather than build s
 That's why Runup moves all work that's not essential during development to a separate **build mode**.
 
 
-# Dev
+## Dev
 
 Dev mode does the following:
  
@@ -25,7 +25,7 @@ Dev mode does the following:
 In dev mode, the process keeps running until you kill (`CTRL-C`) it.
  
 
-# Build
+## Build
  
 Build mode first checks the correctness of all source files.
 If that's successful it processes all entry files for **prd**,
