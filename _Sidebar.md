@@ -7,7 +7,7 @@
 * [[Flows]]  
   [[dev|Flows#dev--prd-flows]] - [[prd|Flows#dev--prd-flows]] - [[check|Flows#check-flows]] - [[update|Flows#update-flows]]
 * [[Model]] (config)
-* [[Why no plugins?|Plugins]]
 * [[CLI]]
 * [[API]]  
   [[main|API#main-api]] - [[engine|API#engine]] - [[asset|API#asset-object]]
+* [[Why no plugins?|Plugins]]
