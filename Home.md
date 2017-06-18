@@ -9,9 +9,9 @@ Welcome to the Runup wiki!
   * [[Assets]]
   * [[Flows]]
   * [[Model]] (config)
-  * [[Why no plugins?|Plugins]]
 
 ## In depth
 
 * [[CLI]]
 * [[API]]
+* [[Why no plugins?|Plugins]]
