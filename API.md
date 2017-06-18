@@ -38,6 +38,9 @@ Common:
 * `translateIn(path, from)`: get a path relative to `model.in` from a `path` that is relative to `from`,
     where `from` should be an absolute path to a file (not a directory!).
 * `unixify(path)`: on Windows, replaces '\' by '/', on other platforms returns path as is.
+* `promise(fn)`: convenience function that translates a function call using a [Node style callback](node-cb) to a promise.
+  `fn` should be a function that accepts a single callback.
+  The returned promise resolves when the callback is called without error, and is rejected when the callback is called with error.
 
 Dev only:
 
@@ -91,3 +94,4 @@ The Asset object exposes asset (meta-) data and related functionality:
  
 
 [glob]: https://github.com/micromatch/micromatch#matching-features
+[node-cb]: https://nodejs.org/api/errors.html#errors_node_js_style_callbacks

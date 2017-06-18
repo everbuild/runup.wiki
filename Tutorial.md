@@ -103,16 +103,11 @@ module.exports = (asset, engine) => {
     }
 
     // node-sass uses a standard Node callback to signal when it's done
-    // we need to translate this to a Promise
-    return new Promise((resolve, reject) => sass.render(opts, (err, result) => {
-        if(err) {
-            reject(err)
-        } else {
-            asset.addDependency(result.stats.includedFiles) // also add included files as dependencies
-            asset.data = result.css
-            resolve()
-        }
-    }))
+    // engine.promise() helps us to to translate that to a Promise
+    return engine.promise(done => sass.render(opts, done)).then(result => {
+        asset.addDependency(result.stats.includedFiles) // also add included files as dependencies
+        asset.data = result.css
+    })
 }
 ```
 
