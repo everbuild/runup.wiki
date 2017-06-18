@@ -76,8 +76,8 @@ If a path starts with "?" it's considered optional and Runup won't fail if it do
         }
     },
     
-    // the below settings are overridden by the CLI, but can be useful when using the API
     mode: 'dev', // = default
+    
     verbose: false // = default
 }
 ```
