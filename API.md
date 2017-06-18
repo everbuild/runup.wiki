@@ -2,14 +2,22 @@
 
 ```ecmascript 6
     const runup = require('runup')
-    const mode = 'dev' // or 'build'
-    const modelFiles = ['my-companies-base-model', './project']
+    
+    const model = {
+        mode: 'dev', // or 'build'
+        extend: ['my-companies-base-model', './project'], // can also be a single string
+        verbose: true // false by default
+        // ...
+    }
 
-    runup(mode, modelFiles).then(
+    runup(model).then(
         engine => console.log('runup started successfully'),
         error => console.error('runup failed miserably', error)
     )
 ```
+The model object you pass to `runup` is treated as a [[normal model as described here|Model]].
+You can use `extend` to load specific model files.
+In fact, this is exactly how the [[CLI]] does it.
 
 
 ## Engine
@@ -27,6 +35,9 @@ Common:
 * `resolveIn(path)`: concatenates `model.in` with the given path and normalizes it according to the platform.
 * `resolveOut(path)`: concatenates `model.out` with the given path and normalizes it according to the platform.
 * `process(path, [scenario])`:  process an asset for the given scenario (dev, prd or check; defaults to dev in dev mode, prd in prd mode).
+* `translateIn(path, from)`: get a path relative to `model.in` from a `path` that is relative to `from`,
+    where `from` should be an absolute path to a file (not a directory!).
+* `unixify(path)`: on Windows, replaces '\' by '/', on other platforms returns path as is.
 
 Dev only:
 
