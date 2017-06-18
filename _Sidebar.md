@@ -1,5 +1,6 @@
 [[Home]]
 
+* [[Tutorial]]
 * [[Run modes|Mode]]
 * [[Assets]]  
   [[dependencies|Assets#dependencies]] - [[entry|Assets#entry-assets]]

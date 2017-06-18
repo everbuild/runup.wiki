@@ -29,29 +29,28 @@ If a path starts with "?" it's considered optional and Runup won't fail if it do
 ## Available settings
  
 ```ecmascript 6
- module.exports = {
+module.exports = {
     // Base path for other relative paths in your model (in, out, flows).
     base: __dirname, // = default = the path to the dir containing this file
- 
+    
     // Name of your project
     name: 'MyProject', // defaults to the name of the base dir
     
     // One (string) or more (array of strings) models to extend from.
     // These are merged in before merging in the current model, so that the current model can still override them.
     extend: 'company-base-model', // default: undefined
-
     // Path to the directory containing your source files (relative to base or absolute).
     in: 'src', // = default
- 
+    
     // Path to the output directory where prd assets will be saved (relative to base or absolute).
     out: 'dist', // defaults to '<OS temp dir>/<project name>' 
- 
+    
     // One (string) or more (array of strings) glob expressions that define your entry assets.
     entry: ['*.html', 'images/**/*', 'fonts/**/*'], // default: 'index.html'
- 
+    
     // Path to dir containing your flow files (relative to base or absolute).
     flows: 'flows', // = default
- 
+    
     // Array of asset categories, see below
     assets: [
         {
