@@ -57,9 +57,9 @@ module.exports = (asset, engine) => { // export a flow function
 }
 ```
 
-The [engine object](Api.md#engine) exposes the API of the Runup engine.
+The [[engine object|API#engine]] exposes the API of the Runup engine.
 
-The [asset object](Api.md#asset) contains properties pertaining to the asset being processed.
+The [[asset object|API#asset-object]] contains properties pertaining to the asset being processed.
 In dev mode, asset objects are cached, so you will get the same object for each processing of the same asset.
 You're free to add properties to it and reuse them in subsequent executions.
 This can be useful for some optimizations.
@@ -129,7 +129,7 @@ The `change` object describes the change that occurred:
 * `source`: path of changed source file
 * `type`: type of change: `add, addDir, change, unlink, unlinkDir` (= events produced by [Chokidar](https://github.com/paulmillr/chokidar#methods--events))
 
-The `engine` object is a client stub exposing a similar API as the engine used in other flows, but dispatching all method calls via WebSocket to the real engine running in the Runup process. 
+The `engine` object is a [[client stub exposing a similar API as the engine used in other flows|API#engine-stub]], but dispatching all method calls via WebSocket to the real engine running in the Runup process. 
 
 
 ## Guidelines
