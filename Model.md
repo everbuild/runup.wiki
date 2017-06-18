@@ -2,25 +2,44 @@ In Runup, config is done through a **project model**, a description of the struc
 Runup includes a [standard model](lib/std/model.js) with basic settings that can be overridden by merging it with your own model(s).
 Typically, you would specify a single model for you project that is merged with the standard one,
 but it's also possible to merge multiple additional models.
- 
-To define your model, put a `project.js` file in the base dir of your project (next to your `package.json`).
-The file should export a model object containing the settings you want to override.
-Since the model is defined in a plain JS file, you could use logic to calculate certain settings, just make sure to export the appropriate model object.
+
+
+## Model files
+
+A model is defined in a plain JS file that exports an object with the settings you want to override.
+The advantage over other file types is that you could use logic to calculate certain settings.
+Just make sure to export a single model object.
 Factory functions, promises,... are currently not supported.
 
+You can specify which model files to use via several ways: 
 
-## Model
+* By passing the `--model` option to the [[CLI]].
+  The CLI defaults to "?./project", so you would usually just have a `project.js` file in the base dir of your project
+  (next to your `package.json`) and not need to pass `--model`.
+* Via the [[API|API#main-api]].
+* Models can also extend other models, see below.
+
+In all cases, the builtin standard model is loaded first, before merging any custom models.
+
+If the path of a model file starts with "." or "..", it's resolved relative to CWD.
+Otherwise it's resolved using the Node require mechanism (meaning it could point to any Node module).
+If a path starts with "?" it's considered optional and Runup won't fail if it doesn't exist. 
+
+
+## Available settings
  
 ```ecmascript 6
-// file: project.js
- 
-module.exports = {
+ module.exports = {
     // Base path for other relative paths in your model (in, out, flows).
     base: __dirname, // = default = the path to the dir containing this file
  
     // Name of your project
     name: 'MyProject', // defaults to the name of the base dir
     
+    // One (string) or more (array of strings) models to extend from.
+    // These are merged in before merging in the current model, so that the current model can still override them.
+    extend: 'company-base-model', // default: undefined
+
     // Path to the directory containing your source files (relative to base or absolute).
     in: 'src', // = default
  
@@ -43,15 +62,23 @@ module.exports = {
             update: 'js/update'  // -> flows/js/update.js
         }
     ],
-     server: { // web server options
-         port: 3000 // = default
-     },
-     prd: { // prd build options
-         hash: { // asset hashing options, set to falsy to disable hashing altogether
-             algo: 'sha1', // = default
-             size: 6 // = default
-         }
-     }
+    
+    // web server options
+    server: {
+        port: 3000 // = default
+    },
+    
+    // prd build options
+    prd: {
+        hash: { // asset hashing options, set to falsy to disable hashing altogether
+            algo: 'sha1', // = default
+            size: 6 // = default
+        }
+    },
+    
+    // the below settings are overridden by the CLI, but can be useful when using the API
+    mode: 'dev', // = default
+    verbose: false // = default
 }
 ```
 
